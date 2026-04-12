@@ -13,9 +13,10 @@ function HelloWorld() {
                 style={{
                     padding: '10px 20px',
                     fontSize: '1rem',
-                    backgroundColor: 'white',
+                    backgroundColor: 'black',
+                    color: 'white',
                     border: 'none',
-                    borderRadius: '5px',
+                    borderRadius: '15px',
                     cursor: 'pointer',
                     marginTop: '1rem'
                 }}
