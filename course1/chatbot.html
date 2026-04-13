@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ChatBot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        function Label({ htmlFor, text }) {
+            return <label htmlFor={htmlFor}>{text}</label>;
+        }
+
+        function Button({ id, className, label, onClick }) {
+            return <button id={id} className={className} onClick={onClick}>{label}</button>;
+        }
+
+        function TextField({ name, id, placeholder, size, type, className, onKeyDown }) {
+            return <input name={name} id={id} placeholder={placeholder} size={size} type={type} className={className} onKeyDown={onKeyDown} />;
+        }
+
+        function sendMessage(message) {
+            // Logic to send a message
+            console.log(message);
+        }
+
+        function clearInputField() {
+            document.getElementById('chatInput').value = '';
+        }
+
+        function focusInputField() {
+            document.getElementById('chatInput').focus();
+        }
+
+        function ChatInput() {
+            return (
+                <>
+                    <TextField
+                        name="chatInput"
+                        id="chatInput"
+                        className="chat-input"
+                        placeholder="send a message to a chatBox ..."
+                        size="30"
+                        type="text"
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                                sendMessage(e.target.value);
+                                clearInputField();
+                            }
+                        }}
+                    />
+                    <Button
+                        label="Send"
+                        onClick={() => {
+                            sendMessage(document.getElementById('chatInput').value);
+                            clearInputField();
+                            focusInputField();
+                        }}
+                        className="chat-button"
+                    />
+                </>
+            );
+        }
+
+        function ChatMessage({ message, sender }) {
+            const avatar = sender === "User1" ? "user1.png" : "user2.png";
+            return (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    {sender === "User2" && (
+                        <img src={avatar} alt={`${sender} Avatar`} width="40" height="40" />
+                    )}
+                    <p>{message}</p>
+                    {sender === "User1" && (
+                        <img src={avatar} alt={`${sender} Avatar`} width="40" height="40" />
+                    )}
+                </div>
+            );
+        }
+
+        function LoginPanel() {
+            return (
+                <div className="login-panel">
+                    <Label htmlFor="username" text="Username: " />
+                    <TextField
+                        name="username"
+                        id="username"
+                        placeholder="Enter username"
+                        size="20"
+                        type="text"
+                        className="login-input"
+                    />
+                    <br />
+                    <Label htmlFor="password" text="Password: " />
+                    <TextField
+                        name="password"
+                        id="password"
+                        placeholder="Enter password"
+                        size="20"
+                        type="password"
+                        className="login-input"
+                    />
+                    <br />
+                    <Button
+                        label="Login"
+                        onClick={() => { }}
+                        className="login-button"
+                    />
+                </div>
+            );
+        }
+
+        function ChatMessages() {
+            const messages = [
+                { id: 1, message: "Hello!", sender: "User1" },
+                { id: 2, message: "Hi there!", sender: "User2" },
+                { id: 3, message: "How are you?", sender: "User1" },
+                { id: 4, message: "I'm good, thanks! How about you?", sender: "User2" },
+            ];
+
+            return (
+                <>
+                    {messages.map((msg) => (
+                        <ChatMessage
+                            key={msg.id}
+                            message={msg.message}
+                            sender={msg.sender}
+                        />
+                    ))}
+                </>
+            );
+        }
+
+        function App() {
+            
+            return (
+                <>
+                    <ChatInput />
+                    <ChatMessages />
+                </>
+            )
+        }
+
+        const root = document.getElementById('root');
+        ReactDOM.createRoot(root).render(<App />);
+    </script>
+    <!-- <script src="script.js"></script> -->
+</body>
+
+</html>

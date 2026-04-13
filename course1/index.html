@@ -7,15 +7,20 @@
 </head>
 <body>
     <div class="js-container"></div>
+    <div id="root"></div>
     <script src="https://unpkg.com/supersimpledev/react.js"></script>
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-        var calc = 0;
-        const button = <button>Click Me</button>;
-        const heading = document.createElement('h1');
-        heading.textContent = 'Hello, world! 👋';
+        var calc = 101;
+				const isActive = true;
+        const button = <button className={isActive ? 'active' : 'inactive'}>Click Me</button>;
+				const heading = <h1 className="material-input">Hello, React!</h1>;
         const p = <p>Paragraph of text</p>;
+
+				let price = 100;
+				const input = <input type="number" placeholder="count" value={10} />;
+				const label = <label>Total Price:{price * input.props.value}</label>;
         const div = (
             <div>
                 <h1>Hello, world! 👋 <span> {calc}</span></h1>
@@ -28,8 +33,18 @@
                 <h1>Well Done!</h1>
             </div>
         );
+
+        const multiple = (
+            <div>
+							{button}
+							{heading}
+							{p}
+							{input}
+							{label}
+            </div>
+        )
         const container = document.querySelector('.js-container');
-        ReactDOM.createRoot(container).render(div);
+        ReactDOM.createRoot(container).render(multiple);
     </script>
     <script src="script.js"></script>
 </body>
