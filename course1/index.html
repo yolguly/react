@@ -5,6 +5,7 @@
     <title>React Basics</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="js-container"></div>
     <div id="root"></div>
@@ -13,14 +14,14 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
         var calc = 101;
-				const isActive = true;
+        const isActive = true;
         const button = <button className={isActive ? 'active' : 'inactive'}>Click Me</button>;
-				const heading = <h1 className="material-input">Hello, React!</h1>;
+        const heading = <h1 className="material-input">Hello, React!</h1>;
         const p = <p>Paragraph of text</p>;
 
-				let price = 100;
-				const input = <input type="number" placeholder="count" value={10} />;
-				const label = <label>Total Price:{price * input.props.value}</label>;
+        let price = 100;
+        const input = <input type="number" placeholder="count" value={10} />;
+        const label = <label>Total Price:{price * input.props.value}</label>;
         const div = (
             <div>
                 <h1>Hello, world! 👋 <span> {calc}</span></h1>
@@ -36,11 +37,11 @@
 
         const multiple = (
             <div>
-							{button}
-							{heading}
-							{p}
-							{input}
-							{label}
+                {button}
+                {heading}
+                {p}
+                {input}
+                {label}
             </div>
         )
         const container = document.querySelector('.js-container');

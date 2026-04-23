@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <style>
+        .chat-button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            font-size: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .message-button {
+            padding: 10px 20px;
+            background-color: #c16209;
+            color: white;
+            border: none;
+            font-size: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        function Button({ label, onClick, className }) {
+            return <button className={className} onClick={onClick}>{label}</button>;
+        }
+
+        function NumberField(props) {
+            return <input type="number" value={props.value} readOnly id={props.id} />;
+        }
+
+        function buttonClick() {
+            alert('Button was clicked!');
+        }
+
+        function multiplyByTwo() {
+            const num = Number(document.getElementById('number-field-id').value);
+            console.log(num * 2);
+        }
+        
+        const element = <h1>Hello, React!</h1>;
+        const all = (
+            <>
+                {element}
+                <p>This is a simple React application.</p>
+                <NumberField value={30} id="number-field-id" />
+                <Button label="Send Message" className="message-button" onClick={multiplyByTwo} />
+            </>
+        );
+
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(all);
+
+    </script>
+
+
+</body>
+
+</html>
