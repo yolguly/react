@@ -10,6 +10,9 @@
     <div id="root"></div>
     <script src="https://unpkg.com/supersimpledev/react.js"></script>
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
 
@@ -21,14 +24,8 @@
             return <button id={id} className={className} onClick={onClick}>{label}</button>;
         }
 
-        function TextField({ name, id, placeholder, size, type, className, onKeyDown }) {
-            return <input name={name} id={id} placeholder={placeholder} size={size} type={type} className={className} onKeyDown={onKeyDown} />;
-        }
-
-        function sendMessage(message) {
-            // Logic to send a message
-            console.log(message);
-
+        function TextField({ name, id, placeholder, size, type, className, onKeyDown, onChange, value }) {
+            return <input name={name} id={id} placeholder={placeholder} size={size} type={type} className={className} onKeyDown={onKeyDown} onChange={onChange} value={value} />;
         }
 
         function clearInputField() {
@@ -39,9 +36,41 @@
             document.getElementById('chatInput').focus();
         }
 
-        function ChatInput() {
+        function ChatInput({ chatMessages, setChatMessages }) {
+
+            const [inputText, setInputText] = React.useState('');
+
+            function saveInputText(event) {
+                setInputText(event.target.value);
+            }
+
+            async function sendMessage() {
+                const newChatMessages = [
+                    ...chatMessages,
+                    {
+                        id: crypto.randomUUID(),
+                        message: inputText,
+                        sender: "User1"
+                    }
+                ];
+
+                setChatMessages(newChatMessages);
+                setInputText('');
+
+                const response = await Chatbot.getResponseAsync(inputText);
+                setChatMessages([
+                    ...newChatMessages,
+                    {
+                        id: crypto.randomUUID(),
+                        message: response,
+                        sender: "User2"
+                    }
+                ]);
+
+            }
+
             return (
-                <>
+                <div className="chat-input-container">
                     <TextField
                         name="chatInput"
                         id="chatInput"
@@ -49,36 +78,39 @@
                         placeholder="send a message to a chatBox ..."
                         size="30"
                         type="text"
-                        onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
-                                sendMessage(e.target.value);
+                        value={inputText}
+                        onChange={saveInputText}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter') {
+                                sendMessage();
+                                focusInputField();
                                 clearInputField();
                             }
                         }}
                     />
                     <Button
                         label="Send"
-                        onClick={() => {
-                            sendMessage(document.getElementById('chatInput').value);
-                            clearInputField();
-                            focusInputField();
-                        }}
+                        onClick={sendMessage}
                         className="chat-button"
                     />
-                </>
+                </div>
             );
         }
 
         function ChatMessage({ message, sender }) {
             const avatar = sender === "User1" ? "user1.png" : "user2.png";
             return (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div className={
+                    sender === "User1" 
+                    ? "chat-message-user"
+                    : "chat-message-robot"
+                }>
                     {sender === "User2" && (
-                        <img src={avatar} alt={`${sender} Avatar`} width="40" height="40" />
+                        <img src={avatar} alt={`${sender} Avatar`} className="chat-message-profile"/>
                     )}
-                    <p>{message}</p>
+                    <p className="chat-message-text">{message}</p>
                     {sender === "User1" && (
-                        <img src={avatar} alt={`${sender} Avatar`} width="40" height="40" />
+                        <img src={avatar} alt={`${sender} Avatar`} className="chat-message-profile"/>
                     )}
                 </div>
             );
@@ -116,40 +148,46 @@
             );
         }
 
-        function ChatMessages() {
-            const messages = [
-                { id: 1, message: "Hello!", sender: "User1" },
-                { id: 2, message: "Hi there!", sender: "User2" },
-                { id: 3, message: "How are you?", sender: "User1" },
-                { id: 4, message: "I'm good, thanks! How about you?", sender: "User2" },
-            ];
+        function ChatMessages({ chatMessages }) {
 
-            function sendMsg() {
-                console.log("Sending a new message...");
-                messages.push({ id: messages.length + 1, message: "New message!", sender: "User1" });
-            }
+            const chatMessagesRef = React.useRef(null);
+
+            React.useEffect(() => {
+                const containerElem = chatMessagesRef.current;
+                if(containerElem) {
+                    containerElem.scrollTop = containerElem.scrollHeight;
+                }
+            }, [chatMessages]);
+
 
             return (
-                <>
+                <div className="chat-messages-container" ref={chatMessagesRef}>
 
-                    {messages.map((msg) => (
+                    {chatMessages.map((msg) => (
                         <ChatMessage
                             key={msg.id}
                             message={msg.message}
                             sender={msg.sender}
                         />
                     ))}
-                </>
+                </div>
             );
         }
 
         function App() {
 
+            const [chatMessages, setChatMessages] = React.useState([]);
+
             return (
-                <>
-                    <ChatInput />
-                    <ChatMessages />
-                </>
+                <div className="app-container">
+                    <ChatMessages
+                        chatMessages={chatMessages}
+                    />
+                    <ChatInput
+                        chatMessages={chatMessages}
+                        setChatMessages={setChatMessages}
+                    />
+                </div>
             )
         }
 

@@ -1,0 +1,8 @@
+# create and initiate a react project
+npx create-vite@latest
+
+# intall packages
+npm install
+
+# run website
+npm run dev

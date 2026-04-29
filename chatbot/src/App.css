@@ -1,0 +1,145 @@
+#root {
+    text-align: center;
+}
+
+h1 {
+    color: white;
+    font-size: 3rem;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+.material-input {
+    position: relative;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    width: 300px;
+}
+
+.material-input-wrapper {
+    position: relative;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    padding: 8px 12px 12px 12px;
+    transition: border-color 0.3s ease;
+}
+
+.material-input-wrapper:focus-within {
+    border-color: white;
+}
+
+.material-input input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    color: white;
+    font-family: inherit;
+    outline: none;
+    padding: 0;
+}
+
+.material-input input::placeholder {
+    color: transparent;
+}
+
+.material-input label {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    transform-origin: left top;
+    background-color: transparent;
+}
+
+.material-input input:focus+label,
+.material-input input:not(:placeholder-shown)+label {
+    top: -18px;
+    left: 8px;
+    font-size: 0.75rem;
+    color: white;
+    padding: 10px;
+    background-color: linear-gradient(190deg, #667eea 0%, #764ba2 100%);
+    background: transparent;
+    /* background: linear-gradient(190deg, #667eea 0%, #764ba2 100%); */
+    background: #444;
+    padding: 0 1px;
+    z-index: 100;
+}
+
+.active {
+    color: #333;
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.inactive {
+    color: #667eea;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+div.login-panel {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+input.login-input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+button.login-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    background: #667eea;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button.login-button:hover {
+    background-color: #556cd6;
+}
+
+
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    margin-left: auto;
+    margin-right: auto;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
